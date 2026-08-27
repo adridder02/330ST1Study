@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Paper — ST1 2023 — Security Study Hub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="tabnav">
+  <a href="index.html">Home</a>
+  <a href="ch1.html">Ch 1</a>
+  <a href="ch2.html">Ch 2</a>
+  <a href="ch3.html">Ch 3</a>
+  <a href="ch4.html">Ch 4</a>
+  <a href="ch5.html">Ch 5</a>
+  <a href="cheatsheet.html">Cheatsheet</a>
+  <a href="flashcards.html">Flashcards</a>
+  <a href="past-paper.html" class="active">Past Paper</a>
+</nav>
+<hr class="tabnav-rule">
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="classification">Case File · Past Paper · Full Marking Scheme</div>
+    <h1 class="chnum">ST<span>1</span></h1>
+    <div class="chtitle">Semester Test 1 — 13 October 2023 (Real Sitting)</div>
+    <div class="chmeta">
+      <span><b>Marks</b> &middot; 50 total across 12 questions</span>
+      <span><b>Format</b> &middot; Closed-book, ClickUP, self-timed, questions served in random order</span>
+      <span><b>Source</b> &middot; Actual submitted test paper, with the official correct answers and feedback</span>
+    </div>
+  </header>
+
+  <p class="section-sub">The real questions from the 13 October 2023 sitting of ST1, in numbered order, each matched to the official correct answer / marking scheme released after grading. Attempt each one yourself, then reveal to check.</p>
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Short Answer</span>Question 1</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="qprompt">Explain whether the following passwords are good or not:</p>
+    <ul class="qprompt" style="padding-left:20px;">
+      <li>a. supercalifragilisticexpialidocious</li>
+      <li>b. Wnr4%n@bdka@#!kKWWw</li>
+      <li>c. Star Wars IV</li>
+      <li>d. I am a student at the University of Pretoria</li>
+      <li>e. Nobody will ever get this password</li>
+    </ul>
+    <p class="qprompt"><i>Note: simply giving an answer like "good" or "not good" only will not earn you any marks.</i></p>
+    <button class="reveal-btn" type="button" data-toggle="a1" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a1">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Password</th><th>Verdict</th><th>Reasoning</th></tr>
+          <tr><td>a. supercalifragilisticexpialidocious</td><td class="none">Not suitable</td><td>Easily guessable — it's a well-known dictionary/movie word, so it falls to a dictionary attack despite its length.</td></tr>
+          <tr><td>b. Wnr4%n@bdka@#!kKWWw</td><td class="none">Not suitable</td><td>Too difficult to remember. A complex, random-looking password can still be strong, but "strong" and "good/usable" aren't the same thing — this one fails on usability.</td></tr>
+          <tr><td>c. Star Wars IV</td><td class="none">Not suitable</td><td>Easily guessable — it's a well-known movie title.</td></tr>
+          <tr><td>d. I am a student at the University of Pretoria</td><td class="hit">Suitable</td><td>Long and easy to remember, yet not easily guessable as a passphrase.</td></tr>
+          <tr><td>e. Nobody will ever get this password (30 a's, a 1, then 19 more a's)</td><td class="hit">Suitable</td><td>Very long and, being a repeating pattern the user chose, easy for them to remember. It is not easily brute-forced, since there are far too many possible combinations for a password this long.</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Short Answer</span>Question 2</span>
+      <span class="marks">3 marks</span>
+    </div>
+    <p class="qprompt">Consider a database table that includes a salary attribute. Suppose the three queries <b>sum</b>, <b>count</b>, and <b>max</b> (in that order) are made on the salary attribute, all conditioned on the same predicate involving other attributes — that is, a specific subset of records is selected and all three queries are performed on that subset. Suppose the first two queries are answered and the third is denied. Is any information leaked?</p>
+    <button class="reveal-btn" type="button" data-toggle="a2" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a2">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p><b>Yes, information is leaked</b>, even though <code>max</code> itself was never explicitly returned.</p>
+        <p>By combining the answered <code>sum</code> and <code>count</code> queries, an attacker can compute the exact <b>average</b> salary for the selected subset (average = sum &divide; count). That average, together with statistical reasoning, can then be used to roughly estimate the <code>max</code> figure too — so denying the third query on its own does not fully prevent the sensitive information from being inferred.</p>
+        <p><i>Simply answering "Yes" with no explanation earns no marks.</i></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Matching</span>Question 3</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="qprompt">Match the correct answers with each other. Note that some answers might correctly match more than once.</p>
+    <button class="reveal-btn" type="button" data-toggle="a3" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a3">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Authenticator</th><th>Category</th></tr>
+          <tr><td>PIN</td><td class="hit">Something the individual knows</td></tr>
+          <tr><td>Answers to a prearranged set of questions</td><td class="hit">Something the individual knows</td></tr>
+          <tr><td>Smart card</td><td class="hit">Something the individual possesses</td></tr>
+          <tr><td>RSA SecurID</td><td class="hit">Something the individual possesses</td></tr>
+          <tr><td>Fingerprint</td><td class="hit">Something the individual is</td></tr>
+          <tr><td>Face</td><td class="hit">Something the individual is</td></tr>
+          <tr><td>Hand veins</td><td class="hit">Something the individual is</td></tr>
+          <tr><td>Voice pattern</td><td class="hit">Something the individual does</td></tr>
+          <tr><td>Handwriting characteristics</td><td class="hit">Something the individual does</td></tr>
+          <tr><td>Typing pattern</td><td class="hit">Something the individual does</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q4 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Cipher / Table</span>Question 4</span>
+      <span class="marks">10 marks</span>
+    </div>
+    <p class="qprompt">A <code>SpecialForces.pdf</code> handout (provided during an earlier assignment) explains a columnar-transposition style cipher. Use its method to decrypt the following message using the two keys <b>"security is very easy"</b> and <b>"computer stuff"</b>:</p>
+    <div class="pp-diagram mono" style="white-space:pre; font-size:12.5px; color:var(--ink-dim);">EXXTN XXXXX VEONI GSNIL
+TIILG ONLYR RERSI IVEGN
+IUNIL NTIBG TASEH GTEER
+YELIT MFAWE TEANI NRFVE
+DEDLE ASIRP LNNEN LMIOS</div>
+    <p class="qprompt">Assumptions: (1) unique letters only, taken from the decryption keys, in order of first appearance; (2) use exactly 10 rows and 10 columns; (3) punctuation is ignored; (4) the character <b>X</b> is used for padding.</p>
+    <button class="reveal-btn" type="button" data-toggle="a4" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a4">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>Step 1 — apply the first key ("security is very easy" &rarr; unique letters <b>S,E,C,U,R,I,T,Y,V,A</b>) to the encrypted text, ordering the columns by the numbering row derived from alphabetising the key:</p>
+        <div class="pp-table-wrap"><table class="pp-table mono">
+        <tr><td class="hit">6</td><td class="hit">3</td><td class="hit">2</td><td class="hit">8</td><td class="hit">5</td><td class="hit">4</td><td class="hit">7</td><td class="hit">10</td><td class="hit">9</td><td class="hit">1</td></tr>
+        <tr><td class="hit">S</td><td class="hit">E</td><td class="hit">C</td><td class="hit">U</td><td class="hit">R</td><td class="hit">I</td><td class="hit">T</td><td class="hit">Y</td><td class="hit">V</td><td class="hit">A</td></tr>
+        <tr><td>T</td><td>T</td><td>V</td><td>T</td><td>I</td><td>R</td><td>Y</td><td>L</td><td>D</td><td>E</td></tr>
+        <tr><td>A</td><td>I</td><td>E</td><td>E</td><td>U</td><td>E</td><td>E</td><td>N</td><td>E</td><td>X</td></tr>
+        <tr><td>S</td><td>I</td><td>O</td><td>A</td><td>N</td><td>R</td><td>L</td><td>N</td><td>D</td><td>X</td></tr>
+        <tr><td>E</td><td>L</td><td>N</td><td>N</td><td>I</td><td>S</td><td>I</td><td>E</td><td>L</td><td>T</td></tr>
+        <tr><td>H</td><td>G</td><td>I</td><td>I</td><td>L</td><td>I</td><td>T</td><td>N</td><td>E</td><td>N</td></tr>
+        <tr><td>G</td><td>O</td><td>G</td><td>N</td><td>N</td><td>I</td><td>M</td><td>L</td><td>A</td><td>X</td></tr>
+        <tr><td>T</td><td>N</td><td>S</td><td>R</td><td>T</td><td>V</td><td>F</td><td>M</td><td>S</td><td>X</td></tr>
+        <tr><td>E</td><td>L</td><td>N</td><td>F</td><td>I</td><td>E</td><td>A</td><td>I</td><td>I</td><td>X</td></tr>
+        <tr><td>E</td><td>Y</td><td>I</td><td>V</td><td>B</td><td>G</td><td>W</td><td>O</td><td>R</td><td>X</td></tr>
+        <tr><td>R</td><td>R</td><td>L</td><td>E</td><td>G</td><td>N</td><td>E</td><td>S</td><td>P</td><td>X</td></tr>
+        </table></div>
+        <p>Reading that off row by row gives: <span class="mono">TTVTIRYLDE AIEEUEENEX SIOANRLNDX ELNNISIELT HGIILITNEN GOGNNIMLAX TNSRTVFMSX ELNFIEAIIX EYIVBGWORX RRLEGNESPX</span></p>
+        <p>Step 2 — apply the second key ("computer stuff" &rarr; unique letters <b>C,O,M,P,U,T,E,R,S,F</b>) to the intermediate result from Step 1:</p>
+        <div class="pp-table-wrap"><table class="pp-table mono">
+        <tr><td class="hit">1</td><td class="hit">5</td><td class="hit">4</td><td class="hit">6</td><td class="hit">10</td><td class="hit">9</td><td class="hit">2</td><td class="hit">7</td><td class="hit">8</td><td class="hit">3</td></tr>
+        <tr><td class="hit">C</td><td class="hit">O</td><td class="hit">M</td><td class="hit">P</td><td class="hit">U</td><td class="hit">T</td><td class="hit">E</td><td class="hit">R</td><td class="hit">S</td><td class="hit">F</td></tr>
+        <tr><td>T</td><td>H</td><td>E</td><td>G</td><td>R</td><td>E</td><td>A</td><td>T</td><td>E</td><td>S</td></tr>
+        <tr><td>T</td><td>G</td><td>L</td><td>O</td><td>R</td><td>Y</td><td>I</td><td>N</td><td>L</td><td>I</td></tr>
+        <tr><td>V</td><td>I</td><td>N</td><td>G</td><td>L</td><td>I</td><td>E</td><td>S</td><td>N</td><td>O</td></tr>
+        <tr><td>T</td><td>I</td><td>N</td><td>N</td><td>E</td><td>V</td><td>E</td><td>R</td><td>F</td><td>A</td></tr>
+        <tr><td>I</td><td>L</td><td>I</td><td>N</td><td>G</td><td>B</td><td>U</td><td>T</td><td>I</td><td>N</td></tr>
+        <tr><td>R</td><td>I</td><td>S</td><td>I</td><td>N</td><td>G</td><td>E</td><td>V</td><td>E</td><td>R</td></tr>
+        <tr><td>Y</td><td>T</td><td>I</td><td>M</td><td>E</td><td>W</td><td>E</td><td>F</td><td>A</td><td>L</td></tr>
+        <tr><td>L</td><td>N</td><td>E</td><td>L</td><td>S</td><td>O</td><td>N</td><td>M</td><td>I</td><td>N</td></tr>
+        <tr><td>D</td><td>E</td><td>L</td><td>A</td><td>P</td><td>R</td><td>E</td><td>S</td><td>I</td><td>D</td></tr>
+        <tr><td>E</td><td>N</td><td>T</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+        </table></div>
+        <p>Reading off row by row: <span class="mono">THEGREATES TGLORYINLI VINGLIESNO TINNEVERFA ILINGBUTIN RISINGEVER YTIMEWEFAL LNELSONMIN DELAPRESID ENTXXXXXXX</span></p>
+        <p><b>Decrypted message:</b> "The greatest glory in living lies not in never failing, but in rising every time we fall &mdash; Nelson Mandela, President."</p>
+        <p style="margin-top:8px;"><i>Note: the memo deliberately misspelled "Mandela" as "Mindela" in the official marking scheme &mdash; both spellings were accepted.</i></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q5 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Table</span>Question 5</span>
+      <span class="marks">6 marks</span>
+    </div>
+    <p class="qprompt">Consider a student information system in which students provide a university student number and a card for physical access at the university entrance gates. Give examples of confidentiality, integrity, and availability requirements associated with the system and, in each case, indicate the degree of importance of the requirement.</p>
+    <button class="reveal-btn" type="button" data-toggle="a5" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a5">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Requirement</th><th>Example</th><th>Importance</th></tr>
+          <tr><td>Confidentiality</td><td>By law, any system must keep personal information confidential, both in the host system and during transmission. However, the student number and card do not themselves contain secret information.</td><td class="hit">Low</td></tr>
+          <tr><td>Integrity</td><td>The system must protect the integrity of records and of individual student accesses — otherwise it might let an invalid person onto campus.</td><td class="hit">High</td></tr>
+          <tr><td>Availability</td><td>The host system's availability matters so students can access campus, but there are guards and an alternative book-sign method if the system or card is unavailable.</td><td class="hit">Medium</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q6 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Short Answer</span>Question 6</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="qprompt">Discuss whether you think it is a good idea to use database encryption or not. You need to thoroughly motivate your answer. Only stating that it is a good or bad idea alone will not earn you any marks.</p>
+    <button class="reveal-btn" type="button" data-toggle="a6" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a6">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>Generally, <b>not</b> a good idea, due to:</p>
+        <p><b>Key management</b> — authorised users must have access to the decryption key for the data they're allowed to see. Because a database is typically accessible to a wide range of users and applications, securely distributing the right keys to the right parts of the database is a complex task.</p>
+        <p><b>Inflexibility</b> — when part or all of the database is encrypted, it becomes far more difficult to perform record searching, since data generally has to be decrypted before it can be queried or indexed efficiently.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section-head"><h2>Questions 7&ndash;11 &middot; Access Revocation Graphs</h2><div class="rule"></div></div>
+
+  <p class="section-sub">Each question below refers to one of the two access-delegation graphs shown. An edge from A to B means A granted access to B at the given time. In each case, select everyone who still has access to an arbitrary object after the stated revocation.</p>
+
+  <!-- Q7 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Multi-select</span>Question 7</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Refer to this graph (no shortcut edges):</p>
+      <div class="pp-diagram">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L7,3 L0,6 Z" style="fill:var(--teal)"></path>
+        </marker>
+      </defs>
+      <g style="stroke:var(--teal); stroke-width:1.5; fill:none;" marker-end="url(#arrow1)">
+        <line x1="105" y1="145" x2="225" y2="85"></line>
+        <line x1="105" y1="175" x2="225" y2="235"></line>
+        <line x1="295" y1="80" x2="415" y2="140"></line>
+        <line x1="295" y1="240" x2="415" y2="165"></line>
+        <line x1="505" y1="140" x2="625" y2="80"></line>
+        <line x1="505" y1="165" x2="625" y2="235"></line>
+        <line x1="695" y1="75" x2="805" y2="75"></line>
+      </g>
+      <g class="mono" style="fill:var(--ink-dim); font-size:13px;">
+        <text x="150" y="100">t=10</text>
+        <text x="150" y="220">t=20</text>
+        <text x="340" y="95">t=30</text>
+        <text x="340" y="220">t=50</text>
+        <text x="550" y="95">t=40</text>
+        <text x="550" y="220">t=60</text>
+        <text x="735" y="65">t=70</text>
+      </g>
+      <g>
+        <rect x="30" y="130" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="67" y="155" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ann</text>
+        <rect x="225" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Bob</text>
+        <rect x="225" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Chris</text>
+        <rect x="415" y="140" width="90" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--amber);"></rect>
+        <text x="460" y="165" text-anchor="middle" style="fill:var(--amber); font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600;">David</text>
+        <rect x="625" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ellen</text>
+        <rect x="625" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Frank</text>
+        <rect x="805" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="842" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Jim</text>
+      </g>
+    </svg>
+  </div>
+
+    <p class="qprompt">Select all people that will still have access to an arbitrary object if <b>Bob revokes access at t=45</b>.</p>
+    <button class="reveal-btn" type="button" data-toggle="a7" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a7">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row"><span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip out">Ellen</span><span class="chip">Frank</span><span class="chip out">Jim</span></div>
+        <p>At t=45, David's only route to access so far has been through Bob (granted at t=10&rarr;Bob, t=30 Bob&rarr;David). Revoking that link at t=45 cuts David off at that moment &mdash; along with everything David had already granted downstream, i.e. Ellen (t=40) and, transitively, Jim.</p>
+        <p>However, Chris independently grants David access at t=50 &mdash; <i>after</i> the revocation &mdash; which is a fresh, valid grant unaffected by what happened to the Bob&rarr;David link. So David regains access, and later re-grants Frank at t=60, so David and Frank keep access. Ellen and Jim's access was never independently re-established, so they lose it for good. Ann, Bob and Chris are unaffected, since revoking a grant you made never removes your own access.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q8 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Multi-select</span>Question 8</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Refer to this graph, which adds two shortcut edges &mdash; Chris&rarr;Frank at t=45 and Frank&rarr;Jim at t=55:</p>
+      <div class="pp-diagram">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L7,3 L0,6 Z" style="fill:var(--teal)"></path>
+        </marker>
+        <marker id="arrow2b" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L7,3 L0,6 Z" style="fill:var(--amber)"></path>
+        </marker>
+      </defs>
+      <g style="stroke:var(--teal); stroke-width:1.5; fill:none;" marker-end="url(#arrow2)">
+        <line x1="105" y1="145" x2="225" y2="85"></line>
+        <line x1="105" y1="175" x2="225" y2="235"></line>
+        <line x1="295" y1="80" x2="415" y2="140"></line>
+        <line x1="295" y1="240" x2="415" y2="165"></line>
+        <line x1="505" y1="140" x2="625" y2="80"></line>
+        <line x1="505" y1="165" x2="625" y2="235"></line>
+        <line x1="695" y1="75" x2="805" y2="75"></line>
+      </g>
+      <g style="stroke:var(--amber); stroke-width:2.5; fill:none;" marker-end="url(#arrow2b)">
+        <line x1="300" y1="248" x2="620" y2="248"></line>
+        <line x1="700" y1="232" x2="800" y2="92"></line>
+      </g>
+      <g class="mono" style="fill:var(--ink-dim); font-size:13px;">
+        <text x="150" y="100">t=10</text>
+        <text x="150" y="220">t=20</text>
+        <text x="340" y="95">t=30</text>
+        <text x="340" y="220">t=50</text>
+        <text x="550" y="95">t=40</text>
+        <text x="550" y="220">t=60</text>
+        <text x="735" y="65">t=70</text>
+      </g>
+      <g class="mono" style="fill:var(--amber); font-size:13px; font-weight:600;">
+        <text x="435" y="268">t=45</text>
+        <text x="755" y="160">t=55</text>
+      </g>
+      <g>
+        <rect x="30" y="130" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="67" y="155" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ann</text>
+        <rect x="225" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Bob</text>
+        <rect x="225" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Chris</text>
+        <rect x="415" y="140" width="90" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--amber);"></rect>
+        <text x="460" y="165" text-anchor="middle" style="fill:var(--amber); font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600;">David</text>
+        <rect x="625" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ellen</text>
+        <rect x="625" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Frank</text>
+        <rect x="805" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="842" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Jim</text>
+      </g>
+    </svg>
+  </div>
+
+    <p class="qprompt">Select all people that will still have access to an arbitrary object if <b>David revokes access at t=100</b>.</p>
+    <button class="reveal-btn" type="button" data-toggle="a8" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a8">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row"><span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip out">Ellen</span><span class="chip">Frank</span><span class="chip">Jim</span></div>
+        <p>By t=100, every edge in the graph has already fired. David's own grants were to Ellen (t=40) and Frank (t=60). Revoking at t=100 removes the link that gave Ellen her <i>only</i> route to access, so Ellen (and anyone whose access depended solely on her) loses it.</p>
+        <p>Frank and Jim, however, don't depend on David's grant alone: Frank also has an independent route via Chris (t=45), and Jim has an independent route via Frank (t=55) &mdash; both untouched by David's revocation. So David, Jim, Bob, Chris, Ann and Frank all keep access; only Ellen loses hers.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q9 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Multi-select</span>Question 9</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Refer back to the first graph (no shortcut edges, reproduced above in Question 7). Select all people that will still have access to an arbitrary object if <b>Chris revokes access at t=80</b>.</p>
+    <button class="reveal-btn" type="button" data-toggle="a9" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a9">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row"><span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip">Ellen</span><span class="chip">Frank</span><span class="chip">Jim</span></div>
+        <p><b>Everyone keeps access.</b> Chris's only outgoing grant is to David, at t=50. But David also has an entirely independent path to access, via Bob, granted earlier at t=30. Since David's access doesn't rely solely on Chris, revoking Chris's grant to David doesn't cut David off &mdash; and everything downstream of David (Ellen, Jim, Frank) is unaffected too. Revoking a grant you made never removes your own access, so Ann, Bob and Chris are unaffected regardless.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q10 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Multi-select</span>Question 10</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Refer back to the second graph (with the Chris&rarr;Frank and Frank&rarr;Jim shortcut edges, reproduced above in Question 8). Select all people that will still have access to an arbitrary object if <b>David revokes access at t=55</b>.</p>
+    <button class="reveal-btn" type="button" data-toggle="a10" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a10">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row"><span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip out">Ellen</span><span class="chip">Frank</span><span class="chip out">Jim</span></div>
+        <p>By t=55, David has made exactly one grant so far &mdash; to Ellen, at t=40 (his grant to Frank at t=60 hasn't happened yet). So this revocation removes Ellen's only route to access, and Jim's later grant from Ellen (t=70) never validly arrives either, since Ellen no longer has access to hand on by then.</p>
+        <p>David himself is untouched, holding access via both Bob (t=30) and Chris (t=50), so his later grant to Frank at t=60 is a fresh, valid grant, unaffected by the earlier revocation. Frank also independently receives access from Chris at t=45, before the revocation even happens. Ann, Bob and Chris are unaffected as they're upstream of the revoked edge.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q11 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Multi-select</span>Question 11</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Refer back to the first graph (no shortcut edges). Select all people that will still have access to an arbitrary object if <b>David revokes access at t=100</b>.</p>
+    <button class="reveal-btn" type="button" data-toggle="a11" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a11">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row"><span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip out">Ellen</span><span class="chip out">Frank</span><span class="chip out">Jim</span></div>
+        <p>Without the shortcut edges, Ellen and Frank each have exactly one route to access &mdash; both through David. By t=100, David has already granted both (Ellen at t=40, Frank at t=60), so revoking at t=100 removes both grants outright, and Jim (who only ever gets access via Ellen, at t=70) never has a route left either. Only Ann, Bob, Chris and David &mdash; who are upstream of, or independent from, the revoked links &mdash; keep their access.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q12 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Table / Short Answer</span>Question 12</span>
+      <span class="marks">6 marks</span>
+    </div>
+    <p class="qprompt">In the traditional UNIX file access model, UNIX systems provide a default setting for newly created files and directories, which the owner may later change. The default is typically full access for the owner combined with one of the following:</p>
+    <ul class="qprompt" style="padding-left:20px;">
+      <li>a) no access for group and other,</li>
+      <li>b) read/execute access for group and none for other, or</li>
+      <li>c) read/execute access for both group and other.</li>
+    </ul>
+    <p class="qprompt">Briefly discuss the advantages and disadvantages of each of these cases.</p>
+    <button class="reveal-btn" type="button" data-toggle="a12" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a12">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Class</th><th>a) No access for group/other</th><th>b) Read/execute for group, none for other</th><th>c) Read/execute for both group and other</th></tr>
+          <tr><td>Advantage</td><td>Newly created files and directories are accessible only by their owner.</td><td>Newly created files and directories are accessible by all members of the owner's group.</td><td>Newly created files and directories are accessible by all users on the server.</td></tr>
+          <tr><td>Disadvantage</td><td>Any access for other groups or users must be explicitly granted.</td><td>Poses a security risk, as members of the group will by default have access to the file, which might not always be desired.</td><td>Poses a much larger security risk, as all users on the server will by default have access, which is often undesirable in a commercial multi-user environment.</td></tr>
+          <tr><td>Example organisation</td><td>Widely used by government and business, where a person's work is assumed private and confidential by default.</td><td>Suitable where teams work together on a shared server and most work is shared with the group, though other groups on the same server may not want this.</td><td>Appropriate where users generally trust each other and assume work is a shared resource &mdash; this used to be the default for university staff and some research labs, and is still common for small businesses that rely on mutual trust.</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+
+<footer class="site">
+  <span>Security Study Hub — unofficial revision material</span>
+  <span>Stallings &amp; Brown, <i>Computer Security: Principles and Practice</i>, 4th Ed.</span>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

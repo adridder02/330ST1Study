@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards — Security Study Hub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="tabnav">
+  <a href="index.html">Home</a>
+  <a href="ch1.html">Ch 1</a>
+  <a href="ch2.html">Ch 2</a>
+  <a href="ch3.html">Ch 3</a>
+  <a href="ch4.html">Ch 4</a>
+  <a href="ch5.html">Ch 5</a>
+  <a href="cheatsheet.html">Cheatsheet</a>
+  <a href="flashcards.html" class="active">Flashcards</a>
+  <a href="past-paper.html">Past Paper</a>
+</nav>
+<hr class="tabnav-rule">
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="classification">Recall Drill · Flip to Reveal · All Files</div>
+    <h1 class="chnum">FLASH<span>CARDS</span></h1>
+    <div class="chtitle">Active recall, chapter by chapter</div>
+    <div class="chmeta">
+      <span><b>Use</b> · pick a chapter, read the term, try to recall the definition before flipping</span>
+      <span><b>Source</b> · same verified terms as the Cheatsheet</span>
+    </div>
+  </header>
+
+  <div class="cheat-filters" id="deck-filters">
+    <button data-deck="all" class="active">All (50)</button>
+    <button data-deck="ch1">Ch 1 · Overview</button>
+    <button data-deck="ch2">Ch 2 · Crypto Tools</button>
+    <button data-deck="ch3">Ch 3 · Authentication</button>
+    <button data-deck="ch4">Ch 4 · Access Control</button>
+    <button data-deck="ch5">Ch 5 · Databases</button>
+  </div>
+
+  <div class="fc-controls">
+    <div class="fc-progress">Card <b id="fc-index">1</b> / <span id="fc-total">50</span></div>
+    <button class="fc-btn" id="fc-shuffle" type="button">&#8635; Shuffle</button>
+  </div>
+
+  <div class="fc-stage">
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard, click or press space to flip">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-front">
+          <div class="fc-eyebrow">Term</div>
+          <div class="fc-term" id="fc-term-text">&mdash;</div>
+          <div class="fc-hint">Click to reveal definition</div>
+        </div>
+        <div class="flashcard-face flashcard-back fc-back">
+          <div class="fc-eyebrow">Definition</div>
+          <div class="fc-def" id="fc-def-text">&mdash;</div>
+          <div class="fc-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-buttons">
+    <button class="fc-btn" id="fc-prev" type="button">&larr; Previous</button>
+    <button class="fc-btn primary" id="fc-flip" type="button">Flip Card</button>
+    <button class="fc-btn" id="fc-next" type="button">Next &rarr;</button>
+  </div>
+
+  <p class="fc-kbd"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move &nbsp;&middot;&nbsp; <kbd>Space</kbd> or <kbd>Enter</kbd> to flip</p>
+
+</div>
+
+<footer class="site">
+  <span>Security Study Hub — unofficial revision material</span>
+  <span>Stallings &amp; Brown, <i>Computer Security: Principles and Practice</i>, 4th Ed.</span>
+</footer>
+
+<script src="data/flashcards.js"></script>
+<script>
+(function(){
+  const order = ['ch1','ch2','ch3','ch4','ch5'];
+  let deck = [];
+  let idx = 0;
+  let flipped = false;
+
+  function buildDeck(key){
+    if(key === 'all'){
+      return order.flatMap(k => FLASHCARD_DECKS[k].cards.map(c => ({...c, chapter: k})));
+    }
+    return FLASHCARD_DECKS[key].cards.map(c => ({...c, chapter: key}));
+  }
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  const cardEl = document.getElementById('flashcard');
+  const termEl = document.getElementById('fc-term-text');
+  const defEl = document.getElementById('fc-def-text');
+  const indexEl = document.getElementById('fc-index');
+  const totalEl = document.getElementById('fc-total');
+
+  function render(){
+    if(deck.length === 0) return;
+    const c = deck[idx];
+    termEl.innerHTML = c.term;
+    defEl.innerHTML = c.def;
+    indexEl.textContent = idx + 1;
+    totalEl.textContent = deck.length;
+    cardEl.classList.remove('flipped');
+    flipped = false;
+  }
+
+  function goTo(newIdx){
+    idx = ((newIdx % deck.length) + deck.length) % deck.length;
+    render();
+  }
+
+  function flip(){
+    flipped = !flipped;
+    cardEl.classList.toggle('flipped', flipped);
+  }
+
+  cardEl.addEventListener('click', flip);
+  cardEl.addEventListener('keydown', (e) => {
+    if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); flip(); }
+  });
+  document.getElementById('fc-flip').addEventListener('click', flip);
+  document.getElementById('fc-next').addEventListener('click', () => goTo(idx + 1));
+  document.getElementById('fc-prev').addEventListener('click', () => goTo(idx - 1));
+  document.getElementById('fc-shuffle').addEventListener('click', () => { deck = shuffle(deck); goTo(0); });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.target.tagName === 'BUTTON') return;
+    if(e.key === 'ArrowRight') goTo(idx + 1);
+    if(e.key === 'ArrowLeft') goTo(idx - 1);
+  });
+
+  document.querySelectorAll('#deck-filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#deck-filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      deck = buildDeck(btn.dataset.deck);
+      goTo(0);
+    });
+  });
+
+  // init
+  deck = buildDeck('all');
+  render();
+})();
+</script>
+</body>
+</html>

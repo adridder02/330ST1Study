@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Paper — ST1 2020 — Security Study Hub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="tabnav">
+  <a href="index.html">Home</a>
+  <a href="ch1.html">Ch 1</a>
+  <a href="ch2.html">Ch 2</a>
+  <a href="ch3.html">Ch 3</a>
+  <a href="ch4.html">Ch 4</a>
+  <a href="ch5.html">Ch 5</a>
+  <a href="cheatsheet.html">Cheatsheet</a>
+  <a href="flashcards.html">Flashcards</a>
+  <a href="past-paper.html" class="active">Past Paper</a>
+</nav>
+<hr class="tabnav-rule">
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="classification">Case File · Past Paper · Full Marking Scheme</div>
+    <h1 class="chnum">ST<span>1</span></h1>
+    <div class="chtitle">Semester Test 1 — 30 November 2020 (Real Sitting)</div>
+    <div class="chmeta">
+      <span><b>Marks</b> &middot; capped at 60 (test totalled 66, plus ISSA-conference bonus marks)</span>
+      <span><b>Format</b> &middot; Closed-book, ClickUP, self-timed</span>
+      <span><b>Source</b> &middot; Actual submitted test paper, with the official correct answers and feedback</span>
+    </div>
+  </header>
+
+  <p class="section-sub">The real questions from the 30 November 2020 sitting of ST1, in numbered order, each matched to the official correct answer / marking scheme. Two of these (Q7 &amp; Q8) were bonus questions tied to that year's ISSA conference, kept here for completeness. Attempt each one yourself, then reveal to check.</p>
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Short Answer</span>Question 1</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="qprompt">Discuss whether you think it is a good idea to use database encryption or not. You need to thoroughly motivate your answer. Only stating that it is a good or bad idea alone will not earn you any marks.</p>
+    <button class="reveal-btn" type="button" data-toggle="a1" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a1">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>Generally, <b>not</b> a good idea, due to:</p>
+        <p><b>Key management</b> — authorised users must have access to the decryption key for the data they're allowed to see. Because a database is typically accessible to a wide range of users and applications, securely distributing the right keys to the right parts of the database is a complex task.</p>
+        <p><b>Inflexibility</b> — when part or all of the database is encrypted, it becomes far more difficult to perform record searching.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Table</span>Question 2</span>
+      <span class="marks">6 marks</span>
+    </div>
+    <p class="qprompt">Consider a student information system in which students provide a university student number and a card for physical access at the university entrance gates. Give examples of confidentiality, integrity, and availability requirements associated with the system and, in each case, indicate the degree of importance of the requirement.</p>
+    <button class="reveal-btn" type="button" data-toggle="a2" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a2">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Requirement</th><th>Example</th><th>Importance</th></tr>
+          <tr><td>Confidentiality</td><td>By law, any system must keep personal information confidential, both in the host system and during transmission. However, the student number and card do not themselves contain secret information.</td><td class="hit">Low</td></tr>
+          <tr><td>Integrity</td><td>The system must protect the integrity of records and of individual student accesses — otherwise it might let an invalid person onto campus.</td><td class="hit">High</td></tr>
+          <tr><td>Availability</td><td>The host system's availability matters so students can access campus, but there are guards and an alternative book-sign method if the system or card is unavailable.</td><td class="hit">Medium</td></tr>
+        </table></div>
+        <p style="margin-top:8px;"><i>Marking note from this sitting: if your requirement/example for a row is wrong, no marks can be awarded for the importance rating on that row either — so it pays to get the example itself squarely on-topic first.</i></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Short Answer</span>Question 3</span>
+      <span class="marks">3 marks</span>
+    </div>
+    <p class="qprompt">Consider a database table that includes a salary attribute. Suppose the three queries <b>sum</b>, <b>count</b>, and <b>max</b> (in that order) are made on the salary attribute, all conditioned on the same predicate involving other attributes. Suppose the first two queries are answered and the third is denied. Is any information leaked?</p>
+    <button class="reveal-btn" type="button" data-toggle="a3" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a3">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p><b>Yes</b> — query denials can themselves leak information / cause disclosure. Although <code>max</code> is never explicitly returned, the answered <code>sum</code> and <code>count</code> queries let an attacker compute the exact <b>average</b> salary for the subset (sum &divide; count), and that can be used with statistical reasoning to roughly estimate the <code>max</code> figure too.</p>
+        <p><i>Simply answering "Yes" with no explanation earns no marks.</i></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q4 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Short Answer</span>Question 4</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">How does RBAC relate to DAC and MAC?</p>
+    <button class="reveal-btn" type="button" data-toggle="a4" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a4">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>Role-Based Access Control (RBAC) controls access based on the roles that users hold within the system, and on rules stating what access is allowed to users in given roles.</p>
+        <p>RBAC is a framework that <b>may itself be implemented with either a discretionary or a mandatory mechanism</b> underneath it — it isn't a third, unrelated model, but a way of organising DAC or MAC around roles rather than individual identities or labels directly.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q5 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Cipher / Table</span>Question 5</span>
+      <span class="marks">10 marks</span>
+    </div>
+    <p class="qprompt">Using the same "SpecialForces.pdf" columnar-transposition method, decrypt the following message using the two keys <b>"computer security"</b> and <b>"this is very easy stuff"</b>:</p>
+    <div class="pp-diagram mono" style="white-space:pre; font-size:12.5px; color:var(--ink-dim);">DXXLE AXXXX RERSI IVGNX
+TIILG ONYRX VEONI GSILX
+YELIT MFWEX TEANI NRVEX
+TASEH GTERX XXXXX XXXXX
+IUNIL NTBGX LNNEN LMOSX</div>
+    <p class="qprompt">Assumptions: (1) unique letters only, taken from the decryption keys, in order of first appearance; (2) use exactly 10 rows and 10 columns; (3) punctuation is ignored; (4) the character <b>X</b> is used for padding.</p>
+    <button class="reveal-btn" type="button" data-toggle="a5" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a5">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>Step 1 &mdash; apply the second-given key first ("this is very easy stuff" &rarr; unique letters <b>T,H,I,S,V,E,R,Y,A,U</b>):</p>
+        <div class="pp-table-wrap"><table class="pp-table mono">
+        <tr><td class="hit">7</td><td class="hit">3</td><td class="hit">4</td><td class="hit">6</td><td class="hit">9</td><td class="hit">2</td><td class="hit">5</td><td class="hit">10</td><td class="hit">1</td><td class="hit">8</td></tr>
+        <tr><td class="hit">T</td><td class="hit">H</td><td class="hit">I</td><td class="hit">S</td><td class="hit">V</td><td class="hit">E</td><td class="hit">R</td><td class="hit">Y</td><td class="hit">A</td><td class="hit">U</td></tr>
+        <tr><td>T</td><td>T</td><td>V</td><td>T</td><td>I</td><td>R</td><td>Y</td><td>L</td><td>D</td><td>X</td></tr>
+        <tr><td>E</td><td>U</td><td>N</td><td>E</td><td>S</td><td>E</td><td>T</td><td>X</td><td>X</td><td>N</td></tr>
+        <tr><td>A</td><td>N</td><td>Y</td><td>R</td><td>I</td><td>L</td><td>E</td><td>X</td><td>X</td><td>N</td></tr>
+        <tr><td>N</td><td>I</td><td>R</td><td>S</td><td>L</td><td>I</td><td>R</td><td>X</td><td>L</td><td>E</td></tr>
+        <tr><td>I</td><td>L</td><td>X</td><td>I</td><td>X</td><td>T</td><td>X</td><td>X</td><td>E</td><td>N</td></tr>
+        <tr><td>X</td><td>A</td><td>M</td><td>V</td><td>N</td><td>T</td><td>N</td><td>L</td><td>T</td><td>I</td></tr>
+        <tr><td>X</td><td>X</td><td>F</td><td>E</td><td>R</td><td>A</td><td>T</td><td>M</td><td>I</td><td>V</td></tr>
+        <tr><td>X</td><td>W</td><td>O</td><td>V</td><td>S</td><td>B</td><td>O</td><td>I</td><td>G</td><td>X</td></tr>
+        <tr><td>X</td><td>X</td><td>E</td><td>N</td><td>E</td><td>E</td><td>G</td><td>S</td><td>L</td><td>N</td></tr>
+        <tr><td>X</td><td>X</td><td>X</td><td>I</td><td>X</td><td>H</td><td>X</td><td>X</td><td>G</td><td>X</td></tr>
+        </table></div>
+        <p>Step 2 &mdash; apply the first-given key second ("computer security" &rarr; unique letters <b>C,O,M,P,U,T,E,R,S,I</b>):</p>
+        <div class="pp-table-wrap"><table class="pp-table mono">
+        <tr><td class="hit">1</td><td class="hit">5</td><td class="hit">4</td><td class="hit">6</td><td class="hit">9</td><td class="hit">8</td><td class="hit">2</td><td class="hit">7</td><td class="hit">10</td><td class="hit">3</td></tr>
+        <tr><td class="hit">C</td><td class="hit">O</td><td class="hit">M</td><td class="hit">P</td><td class="hit">U</td><td class="hit">T</td><td class="hit">E</td><td class="hit">R</td><td class="hit">S</td><td class="hit">I</td></tr>
+        <tr><td>T</td><td>I</td><td>N</td><td>X</td><td>X</td><td>X</td><td>E</td><td>X</td><td>X</td><td>A</td></tr>
+        <tr><td>I</td><td>L</td><td>I</td><td>A</td><td>X</td><td>X</td><td>U</td><td>X</td><td>X</td><td>N</td></tr>
+        <tr><td>O</td><td>X</td><td>R</td><td>M</td><td>E</td><td>W</td><td>N</td><td>F</td><td>X</td><td>Y</td></tr>
+        <tr><td>R</td><td>I</td><td>S</td><td>V</td><td>N</td><td>O</td><td>E</td><td>V</td><td>X</td><td>I</td></tr>
+        <tr><td>G</td><td>X</td><td>L</td><td>N</td><td>E</td><td>V</td><td>S</td><td>R</td><td>X</td><td>I</td></tr>
+        <tr><td>Y</td><td>T</td><td>I</td><td>T</td><td>E</td><td>S</td><td>E</td><td>A</td><td>H</td><td>L</td></tr>
+        <tr><td>G</td><td>X</td><td>R</td><td>N</td><td>G</td><td>B</td><td>T</td><td>T</td><td>X</td><td>E</td></tr>
+        <tr><td>X</td><td>X</td><td>L</td><td>S</td><td>O</td><td>X</td><td>M</td><td>X</td><td>X</td><td>X</td></tr>
+        <tr><td>D</td><td>E</td><td>L</td><td>T</td><td>L</td><td>I</td><td>X</td><td>I</td><td>G</td><td>X</td></tr>
+        <tr><td>L</td><td>N</td><td>E</td><td>I</td><td>N</td><td>G</td><td>N</td><td>V</td><td>X</td><td>N</td></tr>
+        </table></div>
+        <p><b>Note on this sitting:</b> there was a confirmed error in the original marking memo, so the fully "clean" decryption doesn't quite resolve to readable English. Working the method through correctly (second key first, then first key last) instead produces:</p>
+        <p class="mono" style="font-size:12.5px;">THEGXRATESTGLORINYIVINGXLESIOTINNXEERVAILINXGUTBNRISIXNEVGRYTIMXEEFWLLNELXSNMONDELAXXXXXXXXXXXXXX</p>
+        <p>&mdash; the same "greatest glory" Nelson Mandela quote used elsewhere in this course, garbled by the memo error but still recognisable. <b>Full marks were awarded for correctly showing both rounds of decryption (second key, then first key), even though the final text doesn't come out perfectly clean.</b></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q6 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Short Answer</span>Question 6</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="qprompt">Explain whether the following passwords are good or not:</p>
+    <ul class="qprompt" style="padding-left:20px;">
+      <li>a. supercalifragilisticexpialidocious</li>
+      <li>b. Wnr4%n@bdka@#!kKWWw</li>
+      <li>c. Star Wars IV</li>
+      <li>d. I am a student at the University of Pretoria</li>
+      <li>e. Nobody will ever get this password</li>
+    </ul>
+    <p class="qprompt"><i>Note: simply giving an answer like "good" or "not good" only will not earn you any marks.</i></p>
+    <button class="reveal-btn" type="button" data-toggle="a6" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a6">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Password</th><th>Verdict</th><th>Reasoning</th></tr>
+          <tr><td>a. supercalifragilisticexpialidocious</td><td class="none">Not suitable</td><td>Easily guessable — a well-known dictionary/movie word, so it falls to a dictionary attack despite its length.</td></tr>
+          <tr><td>b. Wnr4%n@bdka@#!kKWWw</td><td class="none">Not suitable</td><td>Too difficult to remember. Complex passwords might be strong, but they aren't necessarily good/usable passwords.</td></tr>
+          <tr><td>c. Star Wars IV</td><td class="none">Not suitable</td><td>Easily guessable — a well-known movie name.</td></tr>
+          <tr><td>d. I am a student at the University of Pretoria</td><td class="hit">Suitable</td><td>Long and easy to remember, not easily guessable.</td></tr>
+          <tr><td>e. Nobody will ever get this password (30 a's, a 1, then 19 more a's)</td><td class="hit">Suitable</td><td>Very long, easy to remember, and not easily brute-forced — there are too many combinations for a password this long.</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q7 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Bonus</span>Question 7</span>
+      <span class="marks">2 bonus marks</span>
+    </div>
+    <p class="qprompt"><i>ISSA 2020 conference bonus question.</i> During the ISSA 2020 conference, which keynote speaker talked about the COVID-19 virus?</p>
+    <button class="reveal-btn" type="button" data-toggle="a7" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a7">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p><b>Steven Furnell.</b></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q8 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Fill in the Blank &middot; Bonus</span>Question 8</span>
+      <span class="marks">2 bonus marks</span>
+    </div>
+    <p class="qprompt"><i>ISSA 2020 conference bonus question.</i> During the ISSA 2020 conference, in the only presentation about digital forensics, the presenter talked about the forensic acquisition of digital ____.</p>
+    <button class="reveal-btn" type="button" data-toggle="a8" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a8">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p><b>evidence</b></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q9 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Table / Short Answer</span>Question 9</span>
+      <span class="marks">8 marks</span>
+    </div>
+    <p class="qprompt">In the traditional UNIX file access model, UNIX systems provide a default setting for newly created files and directories, which the owner may later change. The default is typically full access for the owner combined with one of the following:</p>
+    <ul class="qprompt" style="padding-left:20px;">
+      <li>a) no access for group and other,</li>
+      <li>b) read/execute access for group and none for other, or</li>
+      <li>c) read/execute access for both group and other.</li>
+    </ul>
+    <p class="qprompt">Briefly discuss the advantages and disadvantages of each of these cases, including an example of a type of organisation where each would be appropriate.</p>
+    <button class="reveal-btn" type="button" data-toggle="a9" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a9">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Class</th><th>a) No access for group/other</th><th>b) Read/execute for group, none for other</th><th>c) Read/execute for both group and other</th></tr>
+          <tr><td>Advantage</td><td>Newly created files and directories are accessible only by their owner.</td><td>Newly created files and directories are accessible by all members of the owner's group.</td><td>Newly created files and directories are accessible by all users on the server.</td></tr>
+          <tr><td>Disadvantage</td><td>Any access for other groups or users must be explicitly granted.</td><td>Poses a security risk, as members of the group will by default have access to the file, which might not always be desired.</td><td>Poses a much larger security risk, as all users on the server will by default have access, which is often undesirable in a commercial multi-user environment.</td></tr>
+          <tr><td>Example organisation</td><td>Widely used by government and business, where a person's work is assumed private and confidential by default.</td><td>Suitable where teams work together on a shared server and most work is shared with the group, though other groups on the same server may not want this.</td><td>Appropriate where users generally trust each other and assume work is a shared resource &mdash; this used to be the default for university staff and some research labs, and is still common for small businesses that rely on mutual trust.</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q10 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Matching</span>Question 10</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="qprompt">Match the correct answers with each other. Note that some answers might correctly match more than once.</p>
+    <button class="reveal-btn" type="button" data-toggle="a10" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a10">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Authenticator</th><th>Category</th></tr>
+          <tr><td>PIN</td><td class="hit">Something the individual knows</td></tr>
+          <tr><td>Answers to a prearranged set of questions</td><td class="hit">Something the individual knows</td></tr>
+          <tr><td>Smart card</td><td class="hit">Something the individual possesses</td></tr>
+          <tr><td>RSA SecurID</td><td class="hit">Something the individual possesses</td></tr>
+          <tr><td>Fingerprint</td><td class="hit">Something the individual is</td></tr>
+          <tr><td>Face</td><td class="hit">Something the individual is</td></tr>
+          <tr><td>Hand veins</td><td class="hit">Something the individual is</td></tr>
+          <tr><td>Voice pattern</td><td class="hit">Something the individual does</td></tr>
+          <tr><td>Handwriting characteristics</td><td class="hit">Something the individual does</td></tr>
+          <tr><td>Typing pattern</td><td class="hit">Something the individual does</td></tr>
+        </table></div>
+        <p style="margin-top:8px;"><i>Common trap in this sitting: "answers to a prearranged set of questions" is knowledge-based (like a PIN), not something you "submit" or "do" — and voice pattern is behavioural ("does"), not biometric-static ("is").</i></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q11 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Short Answer</span>Question 11</span>
+      <span class="marks">10 marks</span>
+    </div>
+    <p class="qprompt">a) Assume you have found a USB memory stick in your work parking area. What threats might this pose to your work computer should you just plug the memory stick in and examine its contents? In particular, consider whether each of the malware propagation mechanisms discussed in the course could use such a memory stick for transport. (5)</p>
+    <p class="qprompt">b) What steps could you take to mitigate these threats, and safely determine the contents of the memory stick? (5)</p>
+    <button class="reveal-btn" type="button" data-toggle="a11" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a11">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p><b>a) Threats.</b> The found USB memory stick may pose a range of threats to the confidentiality, integrity and availability of the work system. Each of the malware propagation mechanisms discussed in the course could use such a memory stick for transport:</p>
+        <ul>
+          <li>It may carry a program infected with an <b>executable virus</b>, or a document infected with a <b>macro virus</b>, which, if run or opened, allows the virus to run and spread.</li>
+          <li>It could carry a malicious <b>worm</b> that runs automatically via the autorun capability, or by exploiting a vulnerability when the USB stick is viewed.</li>
+          <li>It could contain a <b>trojan horse</b> program or file that threatens the system if installed or allowed to run.</li>
+        </ul>
+        <p><b>b) Mitigation.</b> You can mitigate these threats, and try to safely determine the contents of the memory stick, by:</p>
+        <ul>
+          <li>Scanning the memory stick with suitable, up-to-date anti-virus software for any signs of malware &mdash; though this will not detect unknown, zero-day exploits.</li>
+          <li>Examining the memory stick in a controlled environment, such as a live-boot Linux system or an emulation environment, which can be reset/discarded even if the malware does manage to run.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section-head"><h2>Questions 12&ndash;14 &middot; Access Revocation Graphs</h2><div class="rule"></div></div>
+
+  <p class="section-sub">Each question below refers to one of the two access-delegation graphs shown. An edge from A to B means A granted access to B at the given time. In each case, select everyone who still has access to an arbitrary object after the stated revocation.</p>
+
+  <!-- Q12 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Multi-select</span>Question 12</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Refer to this graph (no shortcut edges):</p>
+      <div class="pp-diagram">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L7,3 L0,6 Z" style="fill:var(--teal)"></path>
+        </marker>
+      </defs>
+      <g style="stroke:var(--teal); stroke-width:1.5; fill:none;" marker-end="url(#arrow1)">
+        <line x1="105" y1="145" x2="225" y2="85"></line>
+        <line x1="105" y1="175" x2="225" y2="235"></line>
+        <line x1="295" y1="80" x2="415" y2="140"></line>
+        <line x1="295" y1="240" x2="415" y2="165"></line>
+        <line x1="505" y1="140" x2="625" y2="80"></line>
+        <line x1="505" y1="165" x2="625" y2="235"></line>
+        <line x1="695" y1="75" x2="805" y2="75"></line>
+      </g>
+      <g class="mono" style="fill:var(--ink-dim); font-size:13px;">
+        <text x="150" y="100">t=10</text>
+        <text x="150" y="220">t=20</text>
+        <text x="340" y="95">t=30</text>
+        <text x="340" y="220">t=50</text>
+        <text x="550" y="95">t=40</text>
+        <text x="550" y="220">t=60</text>
+        <text x="735" y="65">t=70</text>
+      </g>
+      <g>
+        <rect x="30" y="130" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="67" y="155" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ann</text>
+        <rect x="225" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Bob</text>
+        <rect x="225" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Chris</text>
+        <rect x="415" y="140" width="90" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--amber);"></rect>
+        <text x="460" y="165" text-anchor="middle" style="fill:var(--amber); font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600;">David</text>
+        <rect x="625" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ellen</text>
+        <rect x="625" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Frank</text>
+        <rect x="805" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="842" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Jim</text>
+      </g>
+    </svg>
+  </div>
+
+    <p class="qprompt">Select all people that will still have access to an arbitrary object if <b>Ann revokes access at t=80</b>.</p>
+    <button class="reveal-btn" type="button" data-toggle="a12" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a12">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row"><span class="chip">Ann</span><span class="chip out">Bob</span><span class="chip out">Chris</span><span class="chip out">David</span><span class="chip out">Ellen</span><span class="chip out">Frank</span><span class="chip out">Jim</span></div>
+        <p>Ann is the root of the whole delegation tree — every other person's access ultimately traces back through her. By t=80, all of the downstream grants (Bob, Chris, David, Ellen, Frank, Jim) have already happened, so revoking the root at t=80 cuts the entire tree beneath her. Only Ann, whose own access was never derived from anyone else's grant, keeps it.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q13 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Multi-select</span>Question 13</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Refer to this graph, which adds two shortcut edges &mdash; Chris&rarr;Frank at t=45 and Frank&rarr;Jim at t=55:</p>
+      <div class="pp-diagram">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L7,3 L0,6 Z" style="fill:var(--teal)"></path>
+        </marker>
+        <marker id="arrow2b" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L7,3 L0,6 Z" style="fill:var(--amber)"></path>
+        </marker>
+      </defs>
+      <g style="stroke:var(--teal); stroke-width:1.5; fill:none;" marker-end="url(#arrow2)">
+        <line x1="105" y1="145" x2="225" y2="85"></line>
+        <line x1="105" y1="175" x2="225" y2="235"></line>
+        <line x1="295" y1="80" x2="415" y2="140"></line>
+        <line x1="295" y1="240" x2="415" y2="165"></line>
+        <line x1="505" y1="140" x2="625" y2="80"></line>
+        <line x1="505" y1="165" x2="625" y2="235"></line>
+        <line x1="695" y1="75" x2="805" y2="75"></line>
+      </g>
+      <g style="stroke:var(--amber); stroke-width:2.5; fill:none;" marker-end="url(#arrow2b)">
+        <line x1="300" y1="248" x2="620" y2="248"></line>
+        <line x1="700" y1="232" x2="800" y2="92"></line>
+      </g>
+      <g class="mono" style="fill:var(--ink-dim); font-size:13px;">
+        <text x="150" y="100">t=10</text>
+        <text x="150" y="220">t=20</text>
+        <text x="340" y="95">t=30</text>
+        <text x="340" y="220">t=50</text>
+        <text x="550" y="95">t=40</text>
+        <text x="550" y="220">t=60</text>
+        <text x="735" y="65">t=70</text>
+      </g>
+      <g class="mono" style="fill:var(--amber); font-size:13px; font-weight:600;">
+        <text x="435" y="268">t=45</text>
+        <text x="755" y="160">t=55</text>
+      </g>
+      <g>
+        <rect x="30" y="130" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="67" y="155" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ann</text>
+        <rect x="225" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Bob</text>
+        <rect x="225" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Chris</text>
+        <rect x="415" y="140" width="90" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--amber);"></rect>
+        <text x="460" y="165" text-anchor="middle" style="fill:var(--amber); font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600;">David</text>
+        <rect x="625" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ellen</text>
+        <rect x="625" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Frank</text>
+        <rect x="805" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="842" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Jim</text>
+      </g>
+    </svg>
+  </div>
+
+    <p class="qprompt">Select all people that will still have access to an arbitrary object if <b>Bob revokes access at t=45</b>. (Note that this scenario could invalidate one or more of the current access allocations on the graph — if so, simply ignore it.)</p>
+    <button class="reveal-btn" type="button" data-toggle="a13" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a13">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row"><span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip out">Ellen</span><span class="chip">Frank</span><span class="chip">Jim</span></div>
+        <p>At t=45, David's route to access via Bob (t=10&rarr;Bob, t=30 Bob&rarr;David) is revoked, along with anything downstream that depended solely on it — namely Ellen (granted by David at t=40). But Chris independently grants David access at t=50, a fresh, valid grant made after the revocation, so David regains access and later re-grants Frank at t=60. Frank additionally has an independent route from Chris directly (t=45), and Jim gets his via Frank (t=55) &mdash; both untouched by Bob's revocation. Ellen's only route was through the revoked link, so she loses access. Ann, Bob and Chris are unaffected, as revoking a grant you made never removes your own access.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Q14 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ &middot; Multi-select</span>Question 14</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Refer back to the first graph (no shortcut edges, reproduced above in Question 12). Select all people that will still have access to an arbitrary object if <b>David revokes access at t=55</b>.</p>
+    <button class="reveal-btn" type="button" data-toggle="a14" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a14">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row"><span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip out">Ellen</span><span class="chip">Frank</span><span class="chip out">Jim</span></div>
+        <p>By t=55, David has made exactly one grant so far &mdash; to Ellen, at t=40 (his grant to Frank at t=60 hasn't happened yet at this point in the timeline). So revoking at t=55 removes Ellen's only route to access, and Jim &mdash; whose only route is via Ellen, granted at t=70, after Ellen already lost hers &mdash; never validly receives access either.</p>
+        <p>David himself is untouched, holding access via both Bob (t=30) and Chris (t=50), so his later grant to Frank at t=60 is a fresh, valid grant, unaffected by the earlier revocation. Ann, Bob and Chris are unaffected, being upstream of the revoked edge.</p>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+
+<footer class="site">
+  <span>Security Study Hub — unofficial revision material</span>
+  <span>Stallings &amp; Brown, <i>Computer Security: Principles and Practice</i>, 4th Ed.</span>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

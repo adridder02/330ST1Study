@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Cheatsheet — Security Study Hub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="tabnav">
+  <a href="index.html">Home</a>
+  <a href="ch1.html">Ch 1</a>
+  <a href="ch2.html">Ch 2</a>
+  <a href="ch3.html">Ch 3</a>
+  <a href="ch4.html">Ch 4</a>
+  <a href="ch5.html">Ch 5</a>
+  <a href="cheatsheet.html" class="active">Cheatsheet</a>
+  <a href="past-paper.html">Past Paper</a>
+</nav>
+<hr class="tabnav-rule">
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="classification">Quick Reference · All Files · Condensed</div>
+    <h1 class="chnum">CHEAT<span>SHEET</span></h1>
+    <div class="chtitle">Chapters 1&ndash;5, key terms &amp; definitions</div>
+    <div class="chmeta">
+      <span><b>Use</b> · filter by chapter, or scroll for everything</span>
+      <span><b>Source</b> · Stallings &amp; Brown, 4th Ed.</span>
+    </div>
+  </header>
+
+  <div class="cheat-filters">
+    <button data-filter="all" class="active">All</button>
+    <button data-filter="ch1">Ch 1 · Overview</button>
+    <button data-filter="ch2">Ch 2 · Crypto Tools</button>
+    <button data-filter="ch3">Ch 3 · Authentication</button>
+    <button data-filter="ch4">Ch 4 · Access Control</button>
+    <button data-filter="ch5">Ch 5 · Databases</button>
+  </div>
+
+  <div class="cheat-block" data-chapter="ch1">
+    <h2>01 · Overview</h2>
+    <div class="cheat-grid">
+      <div class="term"><dt>Computer Security</dt><dd>Measures &amp; controls ensuring confidentiality, integrity, and availability of information system assets (HW, SW, firmware, info).</dd></div>
+      <div class="term"><dt>CIA Triad</dt><dd>Confidentiality, Integrity, Availability — the core security objectives (FIPS 199).</dd></div>
+      <div class="term"><dt>Confidentiality</dt><dd>Preserving authorized restrictions on access/disclosure. Loss = unauthorized disclosure.</dd></div>
+      <div class="term"><dt>Integrity</dt><dd>Guarding against improper modification/destruction. Loss = unauthorized modification/destruction.</dd></div>
+      <div class="term"><dt>Availability</dt><dd>Ensuring timely, reliable access. Loss = disruption of access.</dd></div>
+      <div class="term"><dt>Authenticity / Accountability</dt><dd>Extended concepts beyond CIA — genuineness of origin; ability to trace actions to a responsible entity.</dd></div>
+      <div class="term"><dt>Vulnerability vs Threat vs Attack</dt><dd>Flaw that could be exploited &rarr; potential for exploitation &rarr; the actual deliberate attempt.</dd></div>
+      <div class="term"><dt>Passive vs Active Attack</dt><dd>Passive: eavesdropping/traffic analysis, no alteration. Active: modifies data or creates a false stream.</dd></div>
+      <div class="term"><dt>Attack Surface</dt><dd>Network, software, and human categories — the reachable, exploitable points of entry.</dd></div>
+      <div class="term"><dt>Attack Tree</dt><dd>Root = attacker's goal. AND node = all children required. OR node = any one child suffices.</dd></div>
+      <div class="term"><dt>12 Design Principles</dt><dd>Economy of mechanism, fail-safe defaults, complete mediation, open design, separation of privilege, least privilege, least common mechanism, psychological acceptability, isolation, encapsulation, modularity, layering, least astonishment.</dd></div>
+      <div class="term"><dt>Security Strategy</dt><dd>Policy (the rules) + Implementation (prevention/detection/response/recovery) + Assurance &amp; Evaluation (confidence the controls work).</dd></div>
+    </div>
+  </div>
+
+  <div class="cheat-block" data-chapter="ch2">
+    <h2>02 · Cryptographic Tools</h2>
+    <div class="cheat-grid">
+      <div class="term"><dt>Symmetric Encryption</dt><dd>One shared secret key used for both encryption and decryption; fast, used for bulk data.</dd></div>
+      <div class="term"><dt>Public-Key Encryption</dt><dd>Key pair (public + private); solves the problem of pre-sharing a secret key. Slower, used for exchange/signatures.</dd></div>
+      <div class="term"><dt>Cryptanalysis vs Brute Force</dt><dd>Exploits algorithm structure vs exhaustively tries every possible key.</dd></div>
+      <div class="term"><dt>Hash Function</dt><dd>One-way, fixed-length digest. Properties: preimage resistant, second-preimage resistant, collision resistant.</dd></div>
+      <div class="term"><dt>MAC</dt><dd>A keyed hash — message + secret key &rarr; fixed tag. Provides authentication, not non-repudiation.</dd></div>
+      <div class="term"><dt>Digital Signature</dt><dd>Hash encrypted with the <i>sender's private key</i>. Provides authentication, integrity, AND non-repudiation.</dd></div>
+      <div class="term"><dt>Key Management</dt><dd>Secure generation, distribution, storage, and revocation of keys; public-key crypto can bootstrap symmetric key exchange.</dd></div>
+      <div class="term"><dt>TRNG vs PRNG</dt><dd>True RNG: nondeterministic physical source. Pseudo RNG: deterministic algorithm from a seed — seed must stay secret.</dd></div>
+      <div class="term"><dt>Nonce</dt><dd>A random/time-varying value used once, to prevent replay attacks.</dd></div>
+      <div class="term"><dt>Data-at-Rest Encryption</dt><dd>Protects stored data (e.g. full-disk encryption); the key itself becomes the new thing to protect.</dd></div>
+    </div>
+  </div>
+
+  <div class="cheat-block" data-chapter="ch3">
+    <h2>03 · User Authentication</h2>
+    <div class="cheat-grid">
+      <div class="term"><dt>4 Authentication Factors</dt><dd>Something you know (password), have (token), are (static biometric), do (dynamic biometric).</dd></div>
+      <div class="term"><dt>Password Hashing + Salt</dt><dd>One-way hash of password+salt stored, not plaintext. Salt defeats precomputed dictionary/rainbow-table attacks across accounts.</dd></div>
+      <div class="term"><dt>Memory Card vs Smart Card</dt><dd>Memory card: passive data storage only. Smart card: embedded processor, can do on-card processing (e.g. PIN check).</dd></div>
+      <div class="term"><dt>FMR / FNMR</dt><dd>False Match Rate: impostor wrongly accepted. False Nonmatch Rate: genuine user wrongly rejected.</dd></div>
+      <div class="term"><dt>Crossover Error Rate</dt><dd>Threshold point where FMR = FNMR; lower = more accurate biometric system.</dd></div>
+      <div class="term"><dt>Replay Attack</dt><dd>Captured authentication exchange retransmitted later. Countered with nonces, timestamps, or one-time passwords.</dd></div>
+      <div class="term"><dt>Client Attack vs Host Attack</dt><dd>Client: targets the user's own device (e.g. keylogger). Host: targets the server/credential store (e.g. stolen password file).</dd></div>
+      <div class="term"><dt>Multi-Factor Authentication</dt><dd>Combines <i>distinct</i> factor categories — two passwords is not MFA.</dd></div>
+    </div>
+  </div>
+
+  <div class="cheat-block" data-chapter="ch4">
+    <h2>04 · Access Control</h2>
+    <div class="cheat-grid">
+      <div class="term"><dt>Subject / Object / Access Right</dt><dd>Who accesses / what is accessed / what they're allowed to do. Rows/columns/cells of the access control matrix.</dd></div>
+      <div class="term"><dt>ACL vs Capability</dt><dd>ACL: per-object list of who can access it. Capability: per-subject list of what they can access.</dd></div>
+      <div class="term"><dt>DAC</dt><dd>Discretionary Access Control — the resource owner decides who gets access.</dd></div>
+      <div class="term"><dt>UNIX Permissions</dt><dd>Owner / Group / Other &times; Read / Write / Execute (rwx), e.g. <code>-rwxr-xr--</code>.</dd></div>
+      <div class="term"><dt>RBAC</dt><dd>Role-Based Access Control — permissions assigned to roles, users assigned to roles.</dd></div>
+      <div class="term"><dt>ABAC</dt><dd>Attribute-Based Access Control — policy evaluates subject/object/environment attributes dynamically.</dd></div>
+      <div class="term"><dt>Separation of Duty</dt><dd>No single person holds enough combined privilege to complete a sensitive process alone.</dd></div>
+      <div class="term"><dt>ICAM</dt><dd>Identity, Credential, and Access Management — establishing identity, issuing/revoking credentials, and controlling access.</dd></div>
+      <div class="term"><dt>Trust Framework</dt><dd>Agreed rules letting one party rely on identity assertions issued by another party.</dd></div>
+    </div>
+  </div>
+
+  <div class="cheat-block" data-chapter="ch5">
+    <h2>05 · Database &amp; Data Center Security</h2>
+    <div class="cheat-grid">
+      <div class="term"><dt>SQL Injection</dt><dd>Untrusted input concatenated directly into SQL syntax, altering the query's meaning.</dd></div>
+      <div class="term"><dt>Parameterized Queries</dt><dd>Binds user input strictly as data, separate from SQL code — structural fix for SQLi.</dd></div>
+      <div class="term"><dt>Tautology Attack</dt><dd>Injects an always-true condition (e.g. <code>' OR '1'='1</code>) into a WHERE clause.</dd></div>
+      <div class="term"><dt>Piggybacked Query</dt><dd>Appends an extra, separate SQL statement after the intended one via a statement terminator.</dd></div>
+      <div class="term"><dt>Illegal/Logically Incorrect Query</dt><dd>Deliberately triggers database error messages to leak schema information.</dd></div>
+      <div class="term"><dt>Inference Problem</dt><dd>Deducing restricted data by combining results of individually-authorized (often aggregate) queries.</dd></div>
+      <div class="term"><dt>GRANT / REVOKE</dt><dd>SQL's DAC mechanism for assigning and withdrawing privileges on database objects.</dd></div>
+      <div class="term"><dt>Views</dt><dd>Virtual tables used to enforce row-level or column-level restrictions via ordinary GRANT statements.</dd></div>
+      <div class="term"><dt>Database Encryption</dt><dd>Protects data at rest (e.g. stolen disks); does not restrict what an authenticated session can query.</dd></div>
+      <div class="term"><dt>Data Center Security</dt><dd>Redundant power, HVAC/fire suppression, physical access control, redundant connectivity.</dd></div>
+      <div class="term"><dt>TIA-942 Tiers</dt><dd>Tier 1 Basic (99.671%), Tier 2 Redundant components (99.741%), Tier 3 Concurrently maintainable (99.982%), Tier 4 Fault tolerant (99.995%).</dd></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site">
+  <span>Security Study Hub — unofficial revision material</span>
+  <span>Stallings &amp; Brown, <i>Computer Security: Principles and Practice</i>, 4th Ed.</span>
+</footer>
+
+<script>
+document.querySelectorAll('.cheat-filters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cheat-filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.cheat-block').forEach(block => {
+      block.style.display = (f === 'all' || block.dataset.chapter === f) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

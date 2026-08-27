@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Paper — ST1 — Security Study Hub</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="tabnav">
+  <a href="index.html">Home</a>
+  <a href="ch1.html">Ch 1</a>
+  <a href="ch2.html">Ch 2</a>
+  <a href="ch3.html">Ch 3</a>
+  <a href="ch4.html">Ch 4</a>
+  <a href="ch5.html">Ch 5</a>
+  <a href="cheatsheet.html">Cheatsheet</a>
+  <a href="past-paper.html" class="active">Past Paper</a>
+</nav>
+<hr class="tabnav-rule">
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="classification">Case File · Past Paper · Full Marking Scheme</div>
+    <h1 class="chnum">ST<span>1</span></h1>
+    <div class="chtitle">Semester Test 1 — Previous Sitting</div>
+    <div class="chmeta">
+      <span><b>Covers</b> · Chapters 1&ndash;5, mixed format</span>
+      <span><b>Marks</b> · 50 total across 15 questions</span>
+      <span><b>Source</b> · Prior year's ST1, reconstructed from grading feedback</span>
+    </div>
+  </header>
+
+  <p class="section-sub">These are the actual questions from a previous Semester Test 1, in numbered order, each matched to its confirmed correct answer / full marking scheme. Attempt each one, then reveal to check yourself.</p>
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Matching</span>Question 1</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Given the cost vs accuracy of various biometric characteristics in User Authentication, match the following characteristics. <i>(Negative marking applied.)</i></p>
+    <button class="reveal-btn" type="button" data-toggle="a1" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a1">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Characteristic</th><th>Cost</th><th>Accuracy</th></tr>
+          <tr><td>Signature</td><td>High</td><td>Low</td></tr>
+          <tr><td>Face</td><td>Medium</td><td>Low</td></tr>
+          <tr><td>Voice</td><td>Low</td><td>Low</td></tr>
+          <tr><td>Iris</td><td>High</td><td>High</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Essay</span>Question 2</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="qprompt">Explain what <b>Inference Detection</b> is in the context of database security. In your answer, identify and describe the <b>two main approaches</b> to inference detection, and provide <b>one example</b> for each approach.</p>
+    <button class="reveal-btn" type="button" data-toggle="a2" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a2">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>Inference detection is the process of identifying and preventing situations where a user can deduce restricted or sensitive information by combining the results of a series of individually authorized queries — an <b>inference channel</b> — even though they were never granted direct access to that sensitive data item itself.</p>
+        <p><b>1. Inference detection during database design</b> — removes an inference channel by altering the database structure or the access control regime up front, before any queries run. Example: splitting a personnel table into separate tables/views (e.g. one with job role and department, another with salary) so that a low-privilege role can never join the two, or using more fine-grained RBAC roles.</p>
+        <p><b>2. Inference detection at query time</b> — evaluates each query (or series of queries) as it is issued, and denies or alters it if it would create an inference channel violation. Example: a query asking for the "average salary of female engineers hired after 2020" is denied or modified if the system detects the aggregate group would resolve to a single individual, revealing their exact salary.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Essay</span>Question 3</span>
+      <span class="marks">6 marks</span>
+    </div>
+    <p class="qprompt">An e-commerce site is observed to have users reporting purchases they did not make. Investigation shows session IDs are predictable, and an attacker is reusing session IDs to perform actions as legitimate users.</p>
+    <p class="qprompt">Using attack-tree thinking, outline the likely attack path(s) an attacker would use to <b>usurp</b> an account (list at least two paths and two steps per path).</p>
+    <button class="reveal-btn" type="button" data-toggle="a3" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a3">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p><b>Path A — Predictable session IDs</b> <i>(3 marks — 1 for the node, 2 for the steps)</i></p>
+        <ol>
+          <li>Discover the session-ID generation algorithm (inspect client requests or a leaked source).</li>
+          <li>Predict or compute valid session IDs for active users.</li>
+          <li>Present a valid session ID to the application (via cookie or Authorization header) and perform actions as the victim.</li>
+        </ol>
+        <p><b>Path B — Theft of session token in transit / XSS</b> <i>(3 marks — 1 for the node, 2 for the steps)</i></p>
+        <ol>
+          <li>Exploit an XSS vulnerability, or intercept network traffic, to read cookies or session tokens.</li>
+          <li>Replay the stolen token from the attacker's own host to impersonate the user.</li>
+          <li>Perform fraudulent transactions.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Essay</span>Question 4</span>
+      <span class="marks">4 marks</span>
+    </div>
+    <p class="qprompt">You recently learned the added benefits of using MACs, and seen that in order to integrate your payment method on your e-commerce site, you need to make use of HMACs. Explain in detail how HMACs work, and how they ensure the integrity of communication between the payment gateway and your site. <i>(You do not have to demonstrate this mathematically; simple English is fine.)</i></p>
+    <button class="reveal-btn" type="button" data-toggle="a4" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a4">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>An HMAC (Hash-based Message Authentication Code) is created by combining a secret key with the message, then hashing the result twice using a secure hash function such as SHA-256. This produces a unique code — the HMAC — that can only be generated by someone who knows the secret key.</p>
+        <p>In the payment process, your site generates an HMAC for the payment request and sends it along with the data. The payment gateway recomputes the HMAC using the same shared key and checks whether it matches. If it matches, this proves the request is genuine (authentication) and that the payment details were not altered in transit (integrity). Likewise, HMACs attached to the gateway's responses assure your site that those messages are valid and untampered.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Jumbled Sentence</span>Question 5</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Fill in the two blanks: "The process of ensuring sensitive data remains <b>____</b> is achieved through robust <b>____</b> and access controls."</p>
+    <button class="reveal-btn" type="button" data-toggle="a5" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a5">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>Blank 1: <b>confidential</b>. Blank 2: <b>encryption</b>.</p>
+        <p>"The process of ensuring sensitive data remains <b>confidential</b> is achieved through robust <b>encryption</b> and access controls."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Fill in the Blank</span>Question 6</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="qprompt">You are given the following output from the <code>ls -l</code> command in UNIX:</p>
+    <div class="pp-diagram mono" style="white-space:pre; font-size:12.5px; color:var(--ink-dim);">-rw-r--r-- 1 user1 staff 1024 Aug 18 09:15 report.txt
+-rwxr-x--- 1 user2 staff 2048 Aug 18 09:20 script.sh
+-rw------- 1 user3 staff  512 Aug 18 09:25 secrets.txt
+-rw-rw---- 1 user1 staff 4096 Aug 18 09:30 data.csv
+-rwx--x--x 1 user2 staff 1024 Aug 18 09:35 runme</div>
+    <p class="qprompt">Construct the <b>Access Control Matrix</b> for the information above. Write out the access modes fully (read, write, execute) in that order.</p>
+    <button class="reveal-btn" type="button" data-toggle="a6" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a6">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p>All three users share the <code>staff</code> group. For each file, owner permissions apply to that file's owner, group permissions apply to the other two users (both in <code>staff</code>), and "other" permissions apply to anyone else:</p>
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Subject</th><th>report.txt</th><th>script.sh</th><th>secrets.txt</th><th>data.csv</th><th>runme</th></tr>
+          <tr><td>user1</td><td class="hit">read, write</td><td class="hit">read, execute</td><td class="none">&mdash;</td><td class="hit">read, write</td><td class="hit">execute</td></tr>
+          <tr><td>user2</td><td class="hit">read</td><td class="hit">read, write, execute</td><td class="none">&mdash;</td><td class="hit">read, write</td><td class="hit">read, write, execute</td></tr>
+          <tr><td>user3</td><td class="hit">read</td><td class="hit">read, execute</td><td class="hit">read, write</td><td class="hit">read, write</td><td class="hit">execute</td></tr>
+        </table></div>
+        <p style="margin-top:10px;">(user1 owns report.txt and data.csv; user2 owns script.sh and runme; user3 owns secrets.txt — hence nobody but user3 can access secrets.txt at all, since its "other" permission bits are all off.)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ</span>Question 7</span>
+      <span class="marks">1 mark</span>
+    </div>
+    <p class="qprompt">What is the main advantage of symmetric encryption over asymmetric encryption?</p>
+    <button class="reveal-btn" type="button" data-toggle="a7" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a7">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body"><p><b>Faster processing due to single key usage.</b></p></div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Essay</span>Question 8</span>
+      <span class="marks">4 marks</span>
+    </div>
+    <p class="qprompt">"GlenCo is a software development firm that has 100 employees at various levels, and they recently had a security incident whereby they found that the secretary's machine was used to copy the database schema and passwords to a remote server."</p>
+    <p class="qprompt">Given the scenario above, make use of <b>2 security design principles</b> and motivate how you would apply them to resolve the issues at GlenCo.</p>
+    <button class="reveal-btn" type="button" data-toggle="a8" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a8">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p><i>Any 2 principles, with motivation — 1 mark per principle, 1 mark per motivation:</i></p>
+        <ul>
+          <li><b>Least privilege</b> — the secretary should not have access to the database schema or passwords in the first place; access should be restricted to only what her role actually requires.</li>
+          <li><b>Separation of privilege</b> — there should be a clear distinction of roles, so no single (non-technical) staff member can single-handedly access and exfiltrate sensitive system credentials.</li>
+          <li><b>Isolation</b> — the secretary's machine should sit on an isolated network segment, separate from systems that hold database schemas/credentials.</li>
+          <li><b>Layering</b> — use firewalls to create defensive layers, and enforce MFA before sensitive systems can be reached.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access graph diagram, shared by Q9 and Q10 -->
+  <div class="section-head"><h2>Questions 9 &amp; 10 — Access Revocation Graph</h2><div class="rule"></div></div>
+  <p class="section-sub">Both questions below refer to this same access-delegation graph. Each edge shows who granted access to whom, and at what time.</p>
+  <div class="pp-diagram">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L7,3 L0,6 Z" style="fill:var(--teal)"></path>
+        </marker>
+      </defs>
+      <!-- edges -->
+      <g style="stroke:var(--teal); stroke-width:1.5; fill:none;" marker-end="url(#arrow)">
+        <line x1="105" y1="145" x2="225" y2="85"></line>
+        <line x1="105" y1="175" x2="225" y2="235"></line>
+        <line x1="295" y1="80" x2="415" y2="140"></line>
+        <line x1="295" y1="240" x2="415" y2="165"></line>
+        <line x1="505" y1="140" x2="625" y2="80"></line>
+        <line x1="505" y1="165" x2="625" y2="235"></line>
+        <line x1="695" y1="75" x2="805" y2="75"></line>
+      </g>
+      <!-- edge labels -->
+      <g class="mono" style="fill:var(--ink-dim); font-size:13px;">
+        <text x="150" y="100">t=10</text>
+        <text x="150" y="220">t=20</text>
+        <text x="340" y="95">t=30</text>
+        <text x="340" y="220">t=50</text>
+        <text x="550" y="95">t=40</text>
+        <text x="550" y="220">t=60</text>
+        <text x="735" y="65">t=70</text>
+      </g>
+      <!-- nodes -->
+      <g>
+        <rect x="30" y="130" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="67" y="155" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ann</text>
+
+        <rect x="225" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Bob</text>
+
+        <rect x="225" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="262" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Chris</text>
+
+        <rect x="415" y="140" width="90" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--amber);"></rect>
+        <text x="460" y="165" text-anchor="middle" style="fill:var(--amber); font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600;">David</text>
+
+        <rect x="625" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Ellen</text>
+
+        <rect x="625" y="220" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="662" y="245" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Frank</text>
+
+        <rect x="805" y="60" width="75" height="40" rx="6" style="fill:var(--bg-panel); stroke:var(--line-strong);"></rect>
+        <text x="842" y="85" text-anchor="middle" style="fill:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:14px;">Jim</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Q9 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ · Multi-select</span>Question 9</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Select all people that will still have access to an arbitrary object if <b>Chris revokes access at t=80</b>. If you think no one will have access anymore, select ONLY the option "None."</p>
+    <button class="reveal-btn" type="button" data-toggle="a9" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a9">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row">
+          <span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip">Ellen</span><span class="chip">Frank</span><span class="chip">Jim</span>
+        </div>
+        <p><b>Everyone keeps access.</b> Chris's only outgoing grant is to David, at t=50. But David also has an independent, alternative path to access — via Bob, granted at t=30. Since David's access doesn't rely solely on Chris, revoking Chris's grant to David doesn't cut David off, and everything downstream of David (Ellen, Jim, Frank) is unaffected too. Revoking a grant you made never removes your own access, so Ann, Bob, and Chris are unaffected regardless.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ · Multi-select</span>Question 10</span>
+      <span class="marks">2 marks</span>
+    </div>
+    <p class="qprompt">Select all people that will still have access to an arbitrary object if <b>David revokes access at t=55</b>. If you think no one will have access anymore, select ONLY the option "None."</p>
+    <button class="reveal-btn" type="button" data-toggle="a10" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a10">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="chip-row">
+          <span class="chip">Ann</span><span class="chip">Bob</span><span class="chip">Chris</span><span class="chip">David</span><span class="chip">Frank</span><span class="chip out">Ellen</span><span class="chip out">Jim</span>
+        </div>
+        <p>By t=55, David has made exactly one grant — to Ellen, at t=40 (his grant to Frank at t=60 hasn't happened yet at this point in the timeline). So "David revokes access at t=55" revokes that grant to Ellen. Since Jim's only access comes through Ellen (granted at t=70, after Ellen already lost hers), Jim never validly receives access either.</p>
+        <p>David himself is untouched — he still holds access via both Bob (t=30) and Chris (t=50) — so when he later grants access to Frank at t=60, that's a fresh, valid grant unaffected by the earlier revocation. Ann, Bob, and Chris are unaffected, being upstream of the revoked edge.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Fill in the Blank</span>Question 11</span>
+      <span class="marks">4 marks</span>
+    </div>
+    <p class="qprompt">For each of the following descriptions below, state what type of attack surface is the most suitable (network, software, human):</p>
+    <ul class="qprompt" style="padding-left:20px;">
+      <li>A) A system administrator forgets to update the rules on the firewall.</li>
+      <li>B) A recent consolidation report showed that there is an old switch with outdated firmware.</li>
+      <li>C) Sipho, the COO of a large organisation called Oogle, fell victim to a deepfake where he thought the request came from the CEO.</li>
+      <li>D) The DDNS operator had a glitch with the router where some traffic was unexpectedly dropped.</li>
+    </ul>
+    <button class="reveal-btn" type="button" data-toggle="a11" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a11">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Scenario</th><th>Attack surface</th></tr>
+          <tr><td>A) Unpatched firewall rules</td><td class="hit">Software</td></tr>
+          <tr><td>B) Outdated switch firmware</td><td class="hit">Network (or Software)</td></tr>
+          <tr><td>C) Deepfake social engineering</td><td class="hit">Human</td></tr>
+          <tr><td>D) Router glitch dropping traffic</td><td class="hit">Network</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Matching</span>Question 12</span>
+      <span class="marks">4 marks</span>
+    </div>
+    <p class="qprompt">Match the access control methods with their descriptions. <i>(Negative marking applied.)</i></p>
+    <button class="reveal-btn" type="button" data-toggle="a12" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a12">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Method</th><th>Description</th></tr>
+          <tr><td>Role-Based Access Control (RBAC)</td><td>Controls access based on the roles users hold within the system.</td></tr>
+          <tr><td>Mandatory Access Control (MAC)</td><td>Access is based on comparing security labels with clearances.</td></tr>
+          <tr><td>Discretionary Access Control (DAC)</td><td>Access is determined by the identity of the requestor.</td></tr>
+          <tr><td>Attribute-Based Access Control (ABAC)</td><td>Access decisions are based on user, resource, and environmental information.</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Matching</span>Question 13</span>
+      <span class="marks">4 marks</span>
+    </div>
+    <p class="qprompt">Match the terms with their definitions. <i>(Negative marking applied.)</i></p>
+    <button class="reveal-btn" type="button" data-toggle="a13" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a13">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <div class="pp-table-wrap"><table class="pp-table">
+          <tr><th>Term</th><th>Definition</th></tr>
+          <tr><td>Authentication</td><td>Verifying the identity of a user, process, or device.</td></tr>
+          <tr><td>Encryption</td><td>Transforming data into a secure format to prevent unauthorised access.</td></tr>
+          <tr><td>Integrity</td><td>Ensuring that data is accurate and unaltered.</td></tr>
+          <tr><td>Availability</td><td>Guaranteeing reliable access to information and resources.</td></tr>
+        </table></div>
+        <p style="margin-top:8px;">(A common trap: Integrity and Availability's definitions are easy to swap — Integrity is about correctness of the <i>data</i>, Availability is about being able to <i>reach</i> the data/system at all.)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">Essay</span>Question 14</span>
+      <span class="marks">4 marks</span>
+    </div>
+    <p class="qprompt">SQL Injection attacks are sometimes difficult to detect. Explain and provide one example of how SQLi would be achieved for the following avenues:</p>
+    <ul class="qprompt" style="padding-left:20px;">
+      <li>A) Server Variables</li>
+      <li>B) Second-order Injection</li>
+    </ul>
+    <button class="reveal-btn" type="button" data-toggle="a14" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a14">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body">
+        <p><b>A) Server variables</b> <i>(1 mark explanation + 1 mark example)</i> — server variables such as HTTP headers, User-Agent strings, or cookies are often logged or used directly in SQL queries without proper sanitization. If an attacker manipulates these values, malicious SQL code can execute when the application processes them.</p>
+        <p><i>Example:</i> a web app stores the visitor's IP address (read from the <code>HTTP_X_FORWARDED_FOR</code> header) directly into a database query — an attacker forges that header to inject SQL.</p>
+        <p><b>B) Second-order injection</b> <i>(1 mark explanation + 1 mark example)</i> — occurs when malicious input is stored in the database and only used in another SQL query later, without proper sanitization at that point. Unlike first-order SQLi (where the injection fires immediately), the payload lies dormant until it's reused elsewhere in the application.</p>
+        <p><i>Example:</i> Step 1 — attacker registers a new account with the username <code>admin' --</code>. Step 2 — a separate login page later builds a query using that stored username without sanitizing it, executing the dormant payload.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="card">
+    <div class="card-head">
+      <span class="qtag mono"><span class="qtype">MCQ</span>Question 15</span>
+      <span class="marks">1 mark</span>
+    </div>
+    <p class="qprompt">What does the acronym CIAAN stand for?</p>
+    <button class="reveal-btn" type="button" data-toggle="a15" data-show-label="Reveal answer" data-hide-label="Hide answer">Reveal answer</button>
+    <div class="answer" id="a15">
+      <span class="stamp">ANSWER</span>
+      <div class="answer-body"><p><b>Confidentiality, Integrity, Availability, Authenticity, Non-repudiation</b> — the CIA triad extended with the two additional concepts the textbook discusses alongside it.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site">
+  <span>Security Study Hub — unofficial revision material</span>
+  <span>Stallings &amp; Brown, <i>Computer Security: Principles and Practice</i>, 4th Ed.</span>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
